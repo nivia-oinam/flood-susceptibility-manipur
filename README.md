@@ -13,6 +13,8 @@ Related publication: *Hydro-Geomorphological Flood Susceptibility Modelling usin
 ## Repository structure
 
 ```
+├── GEE/                Google Earth Engine script for flood extent (flood inventory)
+│   └── flood_extent_S1.js
 ├── R/                  Original R (caret) scripts used in the study
 │   ├── FS_RF.R
 │   ├── FS_XGBoost.R
@@ -27,6 +29,19 @@ Related publication: *Hydro-Geomorphological Flood Susceptibility Modelling usin
 ├── figures/            Example output maps
 └── requirements.txt
 ```
+
+## Flood inventory (Google Earth Engine)
+
+`GEE/flood_extent_S1.js` maps flood extent by Sentinel-1 SAR change detection:
+1. Before and after flood VH backscatter images
+2. Speckle filter
+3. After/before ratio with threshold
+4. Removal of permanent water (JRC Global Surface Water), isolated pixels and slopes ≥ 5°
+5. Export of flood pixels (GeoTIFF), flood polygons (shapefile) and the before/after SAR images (GeoTIFF)
+
+The flood pixels were used to create the flood points of the inventory.
+
+To run it, paste the script into the GEE Code Editor (code.earthengine.google.com), replace the study area asset path and the dates, click **Run**, then start the export in the **Tasks** tab.
 
 ## Conditioning factors
 
@@ -74,6 +89,8 @@ Because of these corrections, Python results may differ slightly from the R resu
 ## Acknowledgement
 
 The R workflow is adapted from landslide susceptibility scripts by **Omar AlThuwaynee** (caret-based RF, XGBoost, KNN and NB, 2019–2020). It was re-purposed for flood susceptibility with flood-specific conditioning factors and a SAR-derived flood inventory. The Python version is a re-implementation by Oinam Nivia.
+
+The Google Earth Engine flood extent script is adapted from the **UN-SPIDER Recommended Practice** on flood mapping with Sentinel-1 SAR data (2019).
 
 ## Author
 
